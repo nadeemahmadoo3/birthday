@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-playfair: var(--font-playfair);
+  --font-outfit: var(--font-outfit);
+  --font-mr-dafoe: var(--font-mr-dafoe);
+}
+
+:root {
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-outfit);
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+    color: transparent;
+  }
+  
+  .text-stroke-strong {
+    -webkit-text-stroke: 2px #4a044e; /* Deep Velvet */
+    color: transparent;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+/* Fluid Gradient Animation */
+@keyframes aurora-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.aurora-bg {
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #e0c3fc, #8ec5fc);
+  background-size: 400% 400%;
+  animation: aurora-flow 15s ease infinite;
+}
+.mask-linear-fade {
+  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+}
